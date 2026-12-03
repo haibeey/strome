@@ -34,6 +34,11 @@ void BrowserWindowManager::CloseAllWindows(bool force_close) {
     return;
   }
 
+  if (windows_.empty()) {
+    CefQuitMessageLoop();
+    return;
+  }
+
   is_closing_ = true;
 
   auto windows_copy = windows_;

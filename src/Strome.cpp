@@ -22,6 +22,7 @@ void StromeApp::OnBeforeCommandLineProcessing(
     const CefString& process_type,
     CefRefPtr<CefCommandLine> command_line) {
   command_line->AppendSwitch("force-dark-mode");
+  command_line->AppendSwitch("enable-print-preview");
 }
 
 void StromeApp::OnContextInitialized() {

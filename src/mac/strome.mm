@@ -57,7 +57,7 @@
 
 - (void)tryToTerminateApplication:(NSApplication*)app {
   BrowserWindowManager* manager = BrowserWindowManager::GetInstance();
-  if (manager && !manager->IsClosing()) {
+  if (manager) {
     manager->CloseAllWindows(false);
   }
 }

@@ -1,7 +1,6 @@
 
 
 cmake_minimum_required(VERSION 3.21)
-set(CMAKE_C_STANDARD 23)
 
 project(strome)
 
@@ -57,6 +56,9 @@ endif()
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CEF_ROOT}/cmake")
 
 find_package(CEF REQUIRED)
+
+list(REMOVE_ITEM CEF_CXX_COMPILER_FLAGS "-std=c++20")
+list(APPEND CEF_CXX_COMPILER_FLAGS "-std=c++23")
 
 add_subdirectory(${CEF_LIBCEF_DLL_WRAPPER_PATH} libcef_dll_wrapper)
 

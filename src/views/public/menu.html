@@ -1,0 +1,67 @@
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="menu.css" />
+    </head>
+    <body>
+        <div id="chrome">
+            <div id="toolbar">
+                <div class="navbtn" id="back" title="Back">
+                    <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M10 3L5 8l5 5" />
+                    </svg>
+                </div>
+                <div class="navbtn" id="forward" title="Forward">
+                    <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M6 3l5 5-5 5" />
+                    </svg>
+                </div>
+                <div class="navbtn" id="reload" title="Reload">
+                    <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M13 8a5 5 0 1 1-1.46-3.54" />
+                        <path d="M13 3.5v3h-3" />
+                    </svg>
+                </div>
+                <div id="address-wrap">
+                    <input
+                        id="address"
+                        placeholder="Search or enter address"
+                        spellcheck="false"
+                        autocomplete="off"
+                    />
+                    <div id="suggestions"></div>
+                </div>
+            </div>
+
+            <div id="tabs"></div>
+        </div>
+        <script src="menu.js"></script>
+    </body>
+</html>

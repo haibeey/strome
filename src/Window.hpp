@@ -7,6 +7,7 @@
 
 #include "include/cef_browser.h"
 #include "include/cef_client.h"
+#include "include/cef_download_handler.h"
 #include "include/cef_drag_handler.h"
 #include "include/cef_permission_handler.h"
 #include "include/cef_request_context.h"
@@ -28,6 +29,7 @@
 class BrowserWindow : public CefWindowDelegate,
                       public CefClient,
                       public CefDisplayHandler,
+                      public CefDownloadHandler,
                       public CefDragHandler,
                       public CefLifeSpanHandler,
                       public CefLoadHandler,
@@ -65,6 +67,7 @@ class BrowserWindow : public CefWindowDelegate,
 
   // CefClient methods:
   CefRefPtr<CefDisplayHandler> GetDisplayHandler() override { return this; }
+  CefRefPtr<CefDownloadHandler> GetDownloadHandler() override { return this; }
   CefRefPtr<CefDragHandler> GetDragHandler() override { return this; }
   CefRefPtr<CefLifeSpanHandler> GetLifeSpanHandler() override { return this; }
   CefRefPtr<CefLoadHandler> GetLoadHandler() override { return this; }
@@ -81,6 +84,15 @@ class BrowserWindow : public CefWindowDelegate,
                        const CefString& url) override;
   void OnTitleChange(CefRefPtr<CefBrowser> browser,
                      const CefString& title) override;
+
+  // CefDownloadHandler methods:
+  bool CanDownload(CefRefPtr<CefBrowser> browser,
+                   const CefString& url,
+                   const CefString& request_method) override;
+  bool OnBeforeDownload(CefRefPtr<CefBrowser> browser,
+                        CefRefPtr<CefDownloadItem> download_item,
+                        const CefString& suggested_name,
+                        CefRefPtr<CefBeforeDownloadCallback> callback) override;
 
   // CefDragHandler method:
   void OnDraggableRegionsChanged(

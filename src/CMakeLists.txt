@@ -1,4 +1,6 @@
 
+set(CMAKE_CXX_STANDARD 23)
+
 set(STROME_SRCS
   Strome.cpp
   Strome.hpp
@@ -79,9 +81,11 @@ if(OS_MAC)
   ${STROME_RESOURCES_SRCS} ${STROME_SRCS})
   SET_EXECUTABLE_TARGET_PROPERTIES(${CEF_TARGET})
   add_dependencies(${CEF_TARGET} libcef_dll_wrapper)
-  target_link_libraries(${CEF_TARGET} libcef_dll_wrapper ${CEF_STANDARD_LIBS} "-framework AVFoundation")
+  target_link_libraries(${CEF_TARGET} libcef_dll_wrapper ${CEF_STANDARD_LIBS}
+  "-framework AVFoundation")
   set_target_properties(${CEF_TARGET} PROPERTIES
     MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/mac/Info.plist.in
+    MACOSX_BUNDLE_GUI_IDENTIFIER "com.haibeey.strome"
     )
 
 
@@ -115,6 +119,7 @@ if(OS_MAC)
     ${CEF_STANDARD_LIBS})
     set_target_properties(${_helper_target} PROPERTIES
       MACOSX_BUNDLE_INFO_PLIST ${_helper_info_plist}
+      MACOSX_BUNDLE_GUI_IDENTIFIER "com.haibeey.strome.helper${_plist_suffix}"
       OUTPUT_NAME ${_helper_output_name}
       )
 
@@ -137,23 +142,14 @@ if(OS_MAC)
   add_custom_command(
     TARGET ${CEF_TARGET}
     POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E make_directory
-    "${CEF_APP}/Contents/Resources/views"
-    COMMAND ${CMAKE_COMMAND} -E copy
-            "${CMAKE_CURRENT_SOURCE_DIR}/views/menu.html"
-            "${CEF_APP}/Contents/Resources/views/menu.html"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/views/public"
+            "${CEF_APP}/Contents/Resources/views/public"
     VERBATIM
     )
 
   # Sign last, after the helpers and resources are copied into the bundle.
   # Without the camera/microphone entitlements macOS refuses media access to
   # an unsigned app, and pages report the devices as "in use".
-  add_custom_command(
-    TARGET ${CEF_TARGET}
-    POST_BUILD
-    COMMAND codesign --force --deep --sign -
-            --entitlements "${CMAKE_CURRENT_SOURCE_DIR}/mac/strome.entitlements"
-            "${CEF_APP}"
-    VERBATIM
-    )
+
 endif()

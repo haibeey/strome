@@ -40,9 +40,7 @@ constexpr int command_focus_url = 30003;
 constexpr int tab_strip_height = 40;
 constexpr int toolbar_height = 36;
 constexpr int chrome_height = tab_strip_height + toolbar_height;
-
-// Width reserved on the left for the native macOS window buttons.
-constexpr int window_buttons_width = 80;
+constexpr int window_buttons_width = 72;
 
 constexpr cef_color_t content_background = 0xFF202124;
 constexpr cef_color_t tab_strip_background = 0xFF1B1B1E;
@@ -262,8 +260,6 @@ void BrowserWindow::OnDraggableRegionsChanged(
     return;
   }
 
-  // The chrome view is offset by the window-buttons gap, so shift its
-  // coordinates into window space.
   std::vector<CefDraggableRegion> window_regions = regions;
   for (auto& region : window_regions) {
     region.bounds.x += window_buttons_width;
@@ -290,6 +286,27 @@ bool BrowserWindow::OnBeforeBrowse(CefRefPtr<CefBrowser> browser,
     message_router_->OnBeforeBrowse(browser, frame);
   }
   return false;
+}
+
+bool BrowserWindow::CanDownload(CefRefPtr<CefBrowser> browser,
+                                const CefString& url,
+                                const CefString& request_method) {
+  return !browser_ || !browser->IsSame(browser_);
+}
+
+bool BrowserWindow::OnBeforeDownload(
+    CefRefPtr<CefBrowser> browser,
+    CefRefPtr<CefDownloadItem> download_item,
+    const CefString& suggested_name,
+    CefRefPtr<CefBeforeDownloadCallback> callback) {
+  CEF_REQUIRE_UI_THREAD();
+
+  std::string path;
+  if (const char* home = std::getenv("HOME")) {
+    path = std::string(home) + "/Downloads/" + suggested_name.ToString();
+  }
+  callback->Continue(path, true);
+  return true;
 }
 
 bool BrowserWindow::OnRequestMediaAccessPermission(
@@ -568,9 +585,6 @@ void BrowserWindow::BuildUi(CefRefPtr<CefWindow> window) {
   CefRefPtr<CefBoxLayout> window_layout =
       window->SetToBoxLayout(window_settings);
 
-  // Top row: a fixed 80px gap for the native macOS window buttons, then the
-  // chrome UI browser view filling the rest. The chrome view must not overlap
-  // the button region because browser views render above the native buttons.
   CefRefPtr<CefPanel> row =
       CefPanel::CreatePanel(new FixedSizePanelDelegate(0, chrome_height));
   CefBoxLayoutSettings row_settings;
